@@ -24,7 +24,7 @@
             <tbody>
                 @foreach ($products as $product)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $products->firstItem() + $loop->index }}</td>
                         <td>{{ $product->name }}</td>
                         <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                         <td>{{ $product->stock }}</td>
@@ -44,5 +44,9 @@
                 @endforeach
             </tbody>
         </table>
+
+        <div class="pagination-wrapper" style="margin-top:1rem;">
+            {{ $products->links() }}
+        </div>
     @endif
 </x-layout>
